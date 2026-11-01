@@ -1,30 +1,81 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
+
+const education = [
+  {
+    school: "Instituto Tecnológico Metropolitano (ITM)",
+    degree: "Administración Tecnológica",
+    period: "En curso · 3.er semestre",
+  },
+  {
+    school: "Riwi",
+    degree: "Bootcamp intensivo de desarrollo de software",
+    period: "2023 – 2024 · 1 año",
+  },
+  {
+    school: "Talento Tech",
+    degree: "Fundamentos de Inteligencia Artificial",
+    period: "2024",
+    note: "Machine learning, fundamentos de IA, redes neuronales y creación de redes neuronales, con proyectos prácticos de machine learning.",
+  },
+];
+
+const achievements = [
+  { title: "Concurso Nacional Totto", detail: "Propuesta de innovación en equipo de tres personas", period: "2026" },
+  { title: "Calle Viva · Ruta N", detail: "Propuesta de ciudad inteligente basada en pantallas conectadas (ShareFlow)", period: "" },
+];
+
+const languages = [
+  { name: "Español", level: "Nativo" },
+  { name: "Inglés", level: "B1 general · EF SET (oct 2026) — hablar B2, leer B2, escuchar B1, escribir A2" },
+];
 ---
 
 <section id="education" class="section">
   <div class="container">
     <SectionLabel label="Educación" />
 
-    <div class="edu-row reveal">
-      <div class="edu-main">
-        <h3 class="edu-school">ITM — Institución Universitaria</h3>
-        <p class="edu-degree">Administración Tecnológica</p>
+    {education.map((item) => (
+      <div class="edu-row reveal">
+        <div class="edu-main">
+          <h3 class="edu-school">{item.school}</h3>
+          <p class="edu-degree">{item.degree}</p>
+          {item.note && <p class="edu-detail">{item.note}</p>}
+        </div>
+        <span class="edu-period">{item.period}</span>
       </div>
-      <span class="edu-period">2023 – Presente</span>
-    </div>
-
-    <div class="edu-row reveal">
-      <div class="edu-main">
-        <h3 class="edu-school">Riwi — Formación en Tecnología</h3>
-        <p class="edu-degree">Desarrollo Full Stack</p>
-      </div>
-      <span class="edu-period">Octubre 2023 – Agosto 2024</span>
-    </div>
+    ))}
 
     <p class="edu-note reveal">
-      Entender el problema para lograr aplicar una solución eficiente
+      Aprendo por necesidad: primero entiendo el problema y después construyo la solución.
     </p>
+
+    <div class="edu-columns">
+      <div class="edu-block reveal">
+        <h3 class="edu-block-title">Logros</h3>
+        {achievements.map((a) => (
+          <div class="edu-line">
+            <div>
+              <p class="edu-line-name">{a.title}</p>
+              <p class="edu-detail">{a.detail}</p>
+            </div>
+            {a.period && <span class="edu-period">{a.period}</span>}
+          </div>
+        ))}
+      </div>
+
+      <div class="edu-block reveal">
+        <h3 class="edu-block-title">Idiomas</h3>
+        {languages.map((l) => (
+          <div class="edu-line">
+            <div>
+              <p class="edu-line-name">{l.name}</p>
+              <p class="edu-detail">{l.level}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -36,6 +87,8 @@ import SectionLabel from "./SectionLabel.astro";
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: var(--border);
   }
 
   .edu-school {
@@ -62,7 +115,55 @@ import SectionLabel from "./SectionLabel.astro";
     padding-top: 0.3rem;
   }
 
+  .edu-detail {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+    margin-top: 0.35rem;
+  }
+
+  .edu-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3.5rem;
+  }
+
+  .edu-block-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.875rem;
+    border-bottom: var(--border);
+  }
+
+  .edu-line-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 760px) {
+    .edu-columns {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
   .edu-note {
+    margin-top: 1.5rem;
     font-style: italic;
     font-size: 0.9375rem;
     font-weight: 300;

@@ -1,52 +1,57 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
 
-// All stack icons available in /public
-const techWithIcons = [
-  { name: "Node.js",     icon: "/javascript.webp"           },
-  { name: "TypeScript",  icon: "/typescript.webp"           },
-  { name: "Next.js",     icon: "/nextjs_icon_132160.webp"   },
-  { name: "React",       icon: "/reactjs.webp"              },
-  { name: "Astro",       icon: "/astro.svg"                 },
-  { name: "PostgreSQL",  icon: "/postgres.webp"             },
-  { name: "Prisma ORM",  icon: "/prisma.svg"                },
-  { name: "Supabase",    icon: "/supabase.webp"             },
-  { name: "Python",      icon: "/python.webp"               },
-  { name: "NestJS",      icon: "/nestjs.webp"               },
+// Icons available in /public — items without one render a dot
+const icons: Record<string, string> = {
+  "Next.js":    "/nextjs_icon_132160.webp",
+  "Astro":      "/astro.svg",
+  "PostgreSQL": "/postgres.webp",
+  "Prisma":     "/prisma.svg",
+  "MongoDB":    "/mongo%20DB.webp",
+  "Python":     "/python.webp",
+  "FastAPI":    "/fastapi.webp",
+  "NestJS":     "/nestjs.webp",
+  "GitHub":     "/github.webp",
+};
+
+const groups = [
+  { label: "Inteligencia artificial", items: ["Machine learning", "Redes neuronales", "IA generativa", "LLMs", "Agentes de IA", "Sistemas multiagente", "MCP"] },
+  { label: "Herramientas de IA",      items: ["Claude Code", "Claude API", "n8n", "Langflow"] },
+  { label: "Backend",                 items: ["NodeJS", "NestJS", "TypeScript", "Python", "FastAPI", "APIs REST"] },
+  { label: "Frontend",                items: ["Next.js", "Astro"] },
+  { label: "Bases de datos",          items: ["PostgreSQL", "MongoDB", "DynamoDB", "Redis", "Prisma"] },
+  { label: "Integraciones",           items: ["Wompi", "Callbell (WhatsApp Business)", "Google APIs", "OpenRTB 2.6", "VAST"] },
+  { label: "Nube (AWS)",              items: ["EC2", "ECS", "Lambda", "S3", "RDS", "VPC", "Route 53", "IAM", "CloudWatch"] },
+  { label: "Herramientas",            items: ["Git", "GitHub", "Railway"] },
 ];
 
-// Tech without icons — text only
-const techText = [
-  "Docker", "Railway",
-];
+let i = 0;
 ---
 
 <section id="stack" class="section stack-section">
   <div class="container">
     <SectionLabel label="Stack" />
 
-    <div class="stack-grid" id="stack-grid">
-      {techWithIcons.map((item, i) => (
-        <div class="stack-item" style={`--i:${i}`}>
-          <div class="icon-wrap">
-            <img
-              src={item.icon}
-              alt={item.name}
-              class="stack-icon"
-              width="22"
-              height="22"
-            />
+    <div class="stack-groups" id="stack-grid">
+      {groups.map((group) => (
+        <div class="stack-group">
+          <h3 class="stack-group-label">{group.label}</h3>
+          <div class="stack-grid">
+            {group.items.map((name) => (
+              <div class="stack-item" style={`--i:${i++}`}>
+                {icons[name] ? (
+                  <div class="icon-wrap">
+                    <img src={icons[name]} alt="" class="stack-icon" width="22" height="22" />
+                  </div>
+                ) : (
+                  <div class="icon-wrap icon-wrap--empty">
+                    <span class="icon-dot"></span>
+                  </div>
+                )}
+                <span class="stack-name">{name}</span>
+              </div>
+            ))}
           </div>
-          <span class="stack-name">{item.name}</span>
-        </div>
-      ))}
-
-      {techText.map((name, i) => (
-        <div class="stack-item stack-item--text" style={`--i:${i + techWithIcons.length}`}>
-          <div class="icon-wrap icon-wrap--empty">
-            <span class="icon-dot"></span>
-          </div>
-          <span class="stack-name">{name}</span>
         </div>
       ))}
     </div>
@@ -56,6 +61,35 @@ const techText = [
 <style>
   .stack-section {
     position: relative;
+  }
+
+  /* ── Groups ── */
+  .stack-groups {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stack-group {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding-block: 1.125rem;
+    border-bottom: var(--border);
+  }
+
+  .stack-group:first-child {
+    border-top: var(--border);
+  }
+
+  .stack-group-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-top: 0.55rem;
   }
 
   /* ── Grid ── */
@@ -81,7 +115,7 @@ const techText = [
       transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
       background 0.2s,
       border-color 0.2s;
-    transition-delay: calc(var(--i) * 0.04s + 0.05s);
+    transition-delay: calc(min(var(--i), 20) * 0.03s + 0.05s);
   }
 
   .stack-item.visible {
@@ -152,6 +186,15 @@ const techText = [
 
   .stack-item:hover .stack-name {
     color: #fff;
+  }
+
+  @media (max-width: 640px) {
+    .stack-group {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .stack-group-label { padding-top: 0; }
   }
 
   @media (max-width: 480px) {

@@ -1,5 +1,47 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
+
+const experiences = [
+  {
+    company: "ShareFlow",
+    role: "Cofundador · Líder Técnico",
+    date: "Oct 2025 – Actualidad",
+    summary:
+      "Plataforma de publicidad DOOH (Digital Out-of-Home) programática que conecta pantallas digitales con anunciantes.",
+    bullets: [
+      { title: "Marketplace de pantallas", text: "plataforma donde los anunciantes encuentran y compran espacios publicitarios en pantallas digitales." },
+      { title: "App móvil", text: "aplicación para la venta de espacios publicitarios en pantallas." },
+      { title: "DSP de compra programática", text: "PostgreSQL para datos y configuración, Redis para decisiones en tiempo real, e implementación de los estándares OpenRTB 2.6 y VAST para conectar pantallas con anunciantes." },
+      { title: "Verificación de contenido con IA", text: "analiza todos los elementos de cada pieza publicitaria, calcula probabilidades por categoría de contenido y determina si es adecuada para la pantalla donde se va a mostrar." },
+      { title: "Recomendación de pantallas", text: "sistema que recomienda pantallas para las campañas publicitarias dentro de la plataforma." },
+      { title: "Negocio y alianzas", text: "negociaciones con empresas de pantallas DOOH en Colombia, Chile y Uruguay. Participación en el concurso Calle Viva de Ruta N con una propuesta de ciudad inteligente basada en pantallas conectadas." },
+    ],
+    tags: ["PostgreSQL", "Redis", "OpenRTB 2.6", "VAST", "IA"],
+  },
+  {
+    company: "Freelance",
+    role: "Desarrollador Freelance",
+    date: "2026 – Actualidad",
+    bullets: [
+      { title: "El Zar de la Noche", text: "sitio web para el grupo de discotecas en Bello (Soho, Salvaje y 220 Voltios), y presentación de un proyecto de integración de reservas, captura de datos y pantallas publicitarias en sus establecimientos." },
+      { title: "Plataforma de cursos en línea", text: "compra de cursos y visualización de clases." },
+      { title: "Integración blockchain", text: "backend conectado a un sistema de tokenización de activos del mundo real (RWA)." },
+    ],
+    tags: [],
+  },
+  {
+    company: "Funeraria San Gabriel",
+    role: "Desarrollador de Software",
+    date: "Jun 2025 – Jun 2026",
+    bullets: [
+      { title: "Pagos en línea con Wompi", text: "integración de la pasarela con una arquitectura diseñada para sostener alta demanda de transacciones." },
+      { title: "CRM interno", text: "centraliza la gestión de clientes. Construido con NestJS, Prisma y PostgreSQL." },
+      { title: "Mensajería masiva", text: "sistema integrado con Callbell (API de WhatsApp Business)." },
+      { title: "Transformación digital", text: "mapeo de los procesos de cada área para identificar oportunidades de automatización." },
+    ],
+    tags: ["NestJS", "Prisma", "PostgreSQL", "Wompi", "Callbell"],
+  },
+];
 ---
 
 <section id="experience" class="section exp-section">
@@ -7,79 +49,34 @@ import SectionLabel from "./SectionLabel.astro";
 
     <div class="exp-head">
       <SectionLabel label="Experiencia" />
-      <span class="exp-count">3 roles · 2023–presente</span>
+      <span class="exp-count">3 roles · 2025–actualidad</span>
     </div>
 
     <div class="exp-list">
-
-      <!-- ── 1. Funeraria San Gabriel ── -->
-      <div class="exp-row">
-        <div class="exp-row-header">
-          <div class="exp-row-left">
-            <h3 class="exp-company">Funeraria San Gabriel</h3>
-            <span class="exp-role">Software Engineer</span>
+      {experiences.map((exp) => (
+        <div class="exp-row">
+          <div class="exp-row-header">
+            <div class="exp-row-left">
+              <h3 class="exp-company">{exp.company}</h3>
+              <span class="exp-role">{exp.role}</span>
+            </div>
+            <span class="exp-date">{exp.date}</span>
           </div>
-          <span class="exp-date">Jul 2024 – Presente</span>
-        </div>
-        <div class="exp-details">
-          <ul class="exp-bullets">
-            <li>Diseñé e implementé CRM funerario completo — desde el modelado de BD con Prisma ORM hasta el deployment en Railway con Docker</li>
-            <li>Integré pasarela de pagos con webhooks en producción; manejo de estados en tiempo real</li>
-            <li>Automaticé comunicaciones masivas a clientes vía integración con APIs de mensajería</li>
-          </ul>
-          <div class="exp-tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Prisma ORM</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Railway</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── 2. ShareFlow ── -->
-      <div class="exp-row">
-        <div class="exp-row-header">
-          <div class="exp-row-left">
-            <h3 class="exp-company">
-              ShareFlow
-              <span class="badge-wip">En construcción</span>
-            </h3>
-            <span class="exp-role">Co-Founder · Product Engineer</span>
-          </div>
-          <span class="exp-date">Oct 2024 – Presente</span>
-        </div>
-        <div class="exp-details">
-          <ul class="exp-bullets">
-            <li>Co-fundé startup DOOH y diseñé la arquitectura completa del ecommerce de publicidad en pantallas digitales</li>
-            <li>Versión parcial en producción; cerrando flujo de pago e integrando proveedor de tótems en Envigado</li>
-          </ul>
-          <div class="exp-tags">
-            <span class="tag">Next.js</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">Supabase</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Railway</span>
+          <div class="exp-details">
+            {exp.summary && <p class="exp-summary">{exp.summary}</p>}
+            <ul class="exp-bullets">
+              {exp.bullets.map((b) => (
+                <li><strong>{b.title}</strong> — {b.text}</li>
+              ))}
+            </ul>
+            {exp.tags.length > 0 && (
+              <div class="exp-tags">
+                {exp.tags.map((t) => <span class="tag">{t}</span>)}
+              </div>
+            )}
           </div>
         </div>
-      </div>
-
-      <!-- ── 3. Kodland ── -->
-      <div class="exp-row">
-        <div class="exp-row-header">
-          <div class="exp-row-left">
-            <h3 class="exp-company">Kodland</h3>
-            <span class="exp-role">Python &amp; Web Instructor</span>
-          </div>
-          <span class="exp-date">Dic 2023 – Ago 2024</span>
-        </div>
-        <div class="exp-details">
-          <ul class="exp-bullets">
-            <li>Enseñé Python y desarrollo web a estudiantes de 8–16 años — desarrollé capacidad de traducir sistemas complejos a lenguaje claro</li>
-          </ul>
-        </div>
-      </div>
-
+      ))}
     </div>
   </div>
 </section>
@@ -185,19 +182,6 @@ import SectionLabel from "./SectionLabel.astro";
     letter-spacing: 0.04em;
   }
 
-  .badge-wip {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--accent-text);
-    background: var(--accent-light);
-    border: 0.5px solid var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 2px 7px;
-    vertical-align: middle;
-  }
 
   /* ── Details ── */
   .exp-details {
@@ -205,6 +189,14 @@ import SectionLabel from "./SectionLabel.astro";
     flex-direction: column;
     gap: 0.875rem;
     padding-bottom: 1.875rem;
+  }
+
+  .exp-summary {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.6;
+    max-width: 72ch;
   }
 
   .exp-bullets {
@@ -222,6 +214,11 @@ import SectionLabel from "./SectionLabel.astro";
     padding-left: 1.1rem;
     position: relative;
     max-width: 72ch;
+  }
+
+  .exp-bullets li strong {
+    font-weight: 500;
+    color: var(--text-primary);
   }
 
   .exp-bullets li::before {
