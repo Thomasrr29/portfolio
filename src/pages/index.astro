@@ -2,9 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Experience from "../components/Experience.astro";
-import AIProjects from "../components/AIProjects.astro";
-import Stack from "../components/Stack.astro";
 import Projects from "../components/Projects.astro";
+import OwnProjects from "../components/OwnProjects.astro";
+import Stack from "../components/Stack.astro";
 import Education from "../components/Education.astro";
 import Contact from "../components/Contact.astro";
 ---
@@ -13,25 +13,26 @@ import Contact from "../components/Contact.astro";
   <main>
     <Hero />
     <Experience />
-    <AIProjects />
-    <Stack />
     <Projects />
+    <OwnProjects />
+    <Stack />
     <Education />
     <Contact />
   </main>
 </Layout>
 
 <script>
-  // Global scroll-triggered reveal (supplements per-component observers)
+  // Aparición suave de cada bloque al entrar en pantalla
   const observer = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
+      for (const entry of entries) {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
-      });
+      }
     },
-    { threshold: 0.07 }
+    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
   );
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));

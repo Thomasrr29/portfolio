@@ -1,174 +1,186 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
 
-const education = [
+const estudios = [
   {
-    school: "Instituto Tecnológico Metropolitano (ITM)",
-    degree: "Administración Tecnológica",
-    period: "En curso · 3.er semestre",
+    title: "Administración Tecnológica",
+    place: "ITM · grado esperado en dic 2029",
+    period: "Jul 2025 – actualidad",
+    description:
+      "Operaciones, estructura organizacional, presupuestos y flujos de caja, para conectar las decisiones técnicas con la realidad del negocio.",
   },
   {
-    school: "Riwi",
-    degree: "Bootcamp intensivo de desarrollo de software",
-    period: "2023 – 2024 · 1 año",
-  },
-  {
-    school: "Talento Tech",
-    degree: "Fundamentos de Inteligencia Artificial",
-    period: "2024",
-    note: "Machine learning, fundamentos de IA, redes neuronales y creación de redes neuronales, con proyectos prácticos de machine learning.",
+    title: "Bootcamp de desarrollo de software",
+    place: "Riwi",
+    period: "Oct 2023 – 2024",
+    description:
+      "Formación intensiva en backend y bases de datos, de los requisitos a funcionalidades listas para producción. Varios MVP reales construidos en días.",
   },
 ];
 
-const achievements = [
-  { title: "Concurso Nacional Totto", detail: "Propuesta de innovación en equipo de tres personas", period: "2026" },
-  { title: "Calle Viva · Ruta N", detail: "Propuesta de ciudad inteligente basada en pantallas conectadas (ShareFlow)", period: "" },
+const cursos = [
+  { title: "Cloud Computing", place: "estudIA", period: "Ago – Dic 2026" },
+  {
+    title: "Inteligencia Artificial",
+    place: "Talento Tech",
+    period: "Feb – Jul 2025",
+    description: "Machine learning, fundamentos de IA y redes neuronales, con proyectos prácticos.",
+  },
 ];
 
-const languages = [
-  { name: "Español", level: "Nativo" },
-  { name: "Inglés", level: "B1 general · EF SET (oct 2026) — hablar B2, leer B2, escuchar B1, escribir A2" },
+const logros = [
+  { title: "Concurso Nacional Totto", detail: "Propuesta de innovación en equipo de tres personas · 2026" },
+  { title: "Calle Viva · Ruta N", detail: "Propuesta de ciudad inteligente con pantallas conectadas (ShareFlow)" },
+];
+
+const idiomas = [
+  { title: "Español", detail: "Nativo" },
+  { title: "Inglés", detail: "Conversacional" },
 ];
 ---
 
-<section id="education" class="section">
-  <div class="container">
-    <SectionLabel label="Educación" />
+<section id="formacion" class="section">
+  <div class="container section-grid">
+    <SectionLabel label="Formación" />
 
-    {education.map((item) => (
-      <div class="edu-row reveal">
-        <div class="edu-main">
-          <h3 class="edu-school">{item.school}</h3>
-          <p class="edu-degree">{item.degree}</p>
-          {item.note && <p class="edu-detail">{item.note}</p>}
+    <div class="content">
+      <ol class="entries">
+        {estudios.map((e) => (
+          <li class="entry reveal">
+            <div class="entry-head">
+              <div>
+                <h3 class="item-title">{e.title}</h3>
+                <p class="entry-place">{e.place}</p>
+              </div>
+              <p class="meta entry-period">{e.period}</p>
+            </div>
+            <p class="body">{e.description}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="group reveal">
+        <h3 class="sub-label">Cursos</h3>
+        <ol class="entries compact">
+          {cursos.map((c) => (
+            <li class="entry">
+              <div class="entry-head">
+                <div>
+                  <p class="item-title">{c.title}</p>
+                  <p class="entry-place">{c.place}</p>
+                </div>
+                <p class="meta entry-period">{c.period}</p>
+              </div>
+              {c.description && <p class="body">{c.description}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="pair reveal">
+        <div class="group">
+          <h3 class="sub-label">Logros</h3>
+          <ul class="facts">
+            {logros.map((l) => (
+              <li>
+                <p class="fact-title">{l.title}</p>
+                <p class="fact-detail">{l.detail}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <span class="edu-period">{item.period}</span>
-      </div>
-    ))}
-
-    <p class="edu-note reveal">
-      Aprendo por necesidad: primero entiendo el problema y después construyo la solución.
-    </p>
-
-    <div class="edu-columns">
-      <div class="edu-block reveal">
-        <h3 class="edu-block-title">Logros</h3>
-        {achievements.map((a) => (
-          <div class="edu-line">
-            <div>
-              <p class="edu-line-name">{a.title}</p>
-              <p class="edu-detail">{a.detail}</p>
-            </div>
-            {a.period && <span class="edu-period">{a.period}</span>}
-          </div>
-        ))}
-      </div>
-
-      <div class="edu-block reveal">
-        <h3 class="edu-block-title">Idiomas</h3>
-        {languages.map((l) => (
-          <div class="edu-line">
-            <div>
-              <p class="edu-line-name">{l.name}</p>
-              <p class="edu-detail">{l.level}</p>
-            </div>
-          </div>
-        ))}
+        <div class="group">
+          <h3 class="sub-label">Idiomas</h3>
+          <ul class="facts">
+            {idiomas.map((i) => (
+              <li>
+                <p class="fact-title">{i.title}</p>
+                <p class="fact-detail">{i.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .edu-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: var(--border);
-  }
-
-  .edu-school {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 400;
-    color: var(--text-primary);
-    margin-bottom: 0.25rem;
-  }
-
-  .edu-degree {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    text-transform: uppercase;
-  }
-
-  .edu-period {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    white-space: nowrap;
-    padding-top: 0.3rem;
-  }
-
-  .edu-detail {
-    font-size: 0.875rem;
-    font-weight: 300;
-    color: var(--text-muted);
-    line-height: 1.6;
-    max-width: 60ch;
-    margin-top: 0.35rem;
-  }
-
-  .edu-columns {
+  .content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin-top: 3.5rem;
+    gap: 56px;
   }
 
-  .edu-block-title {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
+  .entries {
+    display: grid;
+    gap: 40px;
   }
 
-  .edu-line {
+  .entries.compact {
+    gap: 24px;
+  }
+
+  .entry {
+    display: grid;
+    gap: 12px;
+  }
+
+  .entry-head {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.875rem;
-    border-bottom: var(--border);
+    align-items: baseline;
+    gap: 8px 24px;
   }
 
-  .edu-line-name {
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--text-primary);
-  }
-
-  @media (max-width: 760px) {
-    .edu-columns {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-  }
-
-  .edu-note {
-    margin-top: 1.5rem;
-    font-style: italic;
-    font-size: 0.9375rem;
-    font-weight: 300;
+  .entry-place {
+    font-size: 15px;
     color: var(--text-muted);
-    max-width: 52ch;
-    line-height: 1.65;
+    margin-top: 2px;
+  }
+
+  .entry-period {
+    white-space: nowrap;
+  }
+
+  .group {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+
+  .facts {
+    display: grid;
+    gap: 16px;
+  }
+
+  .fact-title {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .fact-detail {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .entry-head {
+      flex-direction: column;
+    }
+
+    .entry-period {
+      order: -1;
+    }
+
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

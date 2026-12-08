@@ -1,53 +1,202 @@
 ---
+import { Image } from "astro:assets";
 import SectionLabel from "./SectionLabel.astro";
-import ProfessionalProjects from "./ProfessionalProjects.astro";
-import ProjectCollage from "./ProjectCollage.astro";
+
+import pagos from "../assets/projects/payment_system.png";
+import cotizador from "../assets/projects/cotizacion_live.png";
+import shareflowAds from "../assets/projects/shareflow_live.png";
+import shareflowMe from "../assets/projects/shareflow_me.png";
+import zar from "../assets/projects/zar_de_la_noche.png";
+import siendoTres from "../assets/projects/siendo_tres.png";
+
+const proyectos = [
+  {
+    name: "Sistema de pagos",
+    context: "Funeraria San Gabriel",
+    description: "Pagos de membresías en línea con Wompi.",
+    url: "https://pagos.funerariasangabriel.com/pago-mensual",
+    image: pagos,
+  },
+  {
+    name: "Cotizador funerario",
+    context: "Funeraria San Gabriel",
+    description: "Cotizaciones automáticas con proformas dinámicas.",
+    url: "https://membership-production-b533.up.railway.app/cotizacion",
+    image: cotizador,
+  },
+  {
+    name: "ShareFlow Ads",
+    context: "ShareFlow",
+    description: "Compra programática de publicidad en pantallas.",
+    url: "https://ads.shareflow.me/",
+    image: shareflowAds,
+  },
+  {
+    name: "Soluciones DOOH",
+    context: "ShareFlow",
+    description: "Administración y venta de espacios en pantallas.",
+    url: "https://shareflow.me/",
+    image: shareflowMe,
+  },
+  {
+    name: "El Zar de la Noche",
+    context: "Sitio web",
+    description: "Grupo de discotecas en Bello.",
+    url: "https://zar-de-la-noche.vercel.app/",
+    image: zar,
+  },
+  {
+    name: "Siendo Tres",
+    context: "Sitio web",
+    description: "Centro integral de psicología en Envigado.",
+    url: "https://siendo-tres.vercel.app/",
+    image: siendoTres,
+  },
+];
+
+const prototipos = [
+  {
+    name: "Belts Party",
+    description: "Experiencia web que juega con el misterio, el FOMO y la emoción.",
+    url: "https://effervescent-buttercream-9f2def.netlify.app/",
+  },
+  {
+    name: "Essential Inventory",
+    description: "Catálogo en línea conectado al inventario de Odoo.",
+    url: "https://oddo-inventary-kwnx.vercel.app/",
+  },
+];
 ---
 
-<section id="projects" class="section proj-section">
-  <div class="container-full">
-    <div class="section-header">
-      <SectionLabel label="Sistemas en Producción" />
-      <h2 class="section-title">Soluciones Profesionales</h2>
-    </div>
-    <ProfessionalProjects />
+<section id="produccion" class="section">
+  <div class="container section-grid">
+    <SectionLabel label="En producción" />
 
-    <div class="section-header separator">
-      <SectionLabel label="Creative Lab" />
-      <h2 class="section-title">Prototipos & Experimentos</h2>
+    <div class="content">
+      <ul class="shots">
+        {proyectos.map((p) => (
+          <li class="reveal">
+            <a class="shot" href={p.url} target="_blank" rel="noopener noreferrer">
+              <Image
+                src={p.image}
+                alt={`Captura de ${p.name}`}
+                class="shot-img"
+                widths={[400, 800]}
+                sizes="(min-width: 1100px) 380px, (min-width: 860px) 40vw, (min-width: 560px) 45vw, 100vw"
+              />
+              <p class="meta">{p.context}</p>
+              <h3 class="item-title">
+                {p.name}<span class="arrow" aria-hidden="true"> ↗</span>
+              </h3>
+              <p class="shot-desc">{p.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="protos reveal">
+        <h3 class="sub-label">Prototipos</h3>
+        <ul class="proto-list">
+          {prototipos.map((p) => (
+            <li>
+              <a class="proto" href={p.url} target="_blank" rel="noopener noreferrer">
+                <span class="proto-name">
+                  {p.name}<span class="arrow" aria-hidden="true"> ↗</span>
+                </span>
+                <span class="proto-desc">{p.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
-    <ProjectCollage />
   </div>
 </section>
 
 <style>
-  .proj-section {
-    position: relative;
-    padding: 8rem 0;
-    background: #f4f1ea;
-    overflow: hidden;
+  .content {
+    display: grid;
+    gap: 64px;
   }
 
-  .section-header {
-    margin-bottom: 2rem;
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
   }
 
-  .section-header.separator {
-    margin-top: 8rem;
+  .shot {
+    display: grid;
+    gap: 4px;
   }
 
-  .section-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 2.5rem;
-    color: var(--accent); /* Updated from dark color to green */
-    margin-top: 1rem;
-    font-weight: 400;
-  }
-
-  .container-full {
+  .shot :global(.shot-img) {
     width: 100%;
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 0 2rem;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius-md);
+    border: var(--border);
+    background: var(--surface);
+    margin-bottom: 12px;
+    transition: border-color 0.15s ease;
+  }
+
+  .shot:hover :global(.shot-img) {
+    border-color: var(--line-strong);
+  }
+
+  .shot-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .arrow {
+    color: var(--text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .shot:hover .arrow,
+  .proto:hover .arrow {
+    color: var(--accent-text);
+  }
+
+  .protos {
+    display: grid;
+    gap: 16px;
+  }
+
+  .proto-list {
+    border-top: var(--border);
+  }
+
+  .proto {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 4px 24px;
+    padding-block: 16px;
+    border-bottom: var(--border);
+  }
+
+  .proto-name {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .proto-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 560px) {
+    .shots {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .proto {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

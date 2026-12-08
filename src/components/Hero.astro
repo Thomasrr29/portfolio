@@ -1,205 +1,150 @@
 ---
-// Hero — Thomas Restrepo Portfolio
+import { Image } from "astro:assets";
+import foto from "../assets/thomas.jpg";
+
+const enlaces = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/thomasrpo" },
+  { label: "GitHub", href: "https://github.com/Thomasrr29" },
+  { label: "Instagram", href: "https://www.instagram.com/thomasrpo_/" },
+];
 ---
 
-<section class="hero section">
-  <div class="container">
-    <div class="hero-inner">
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="hero-location fade-up">Medellín, Colombia</p>
 
-      <!-- Left: text -->
-      <div class="hero-left">
-        <p class="hero-location fade-up">Medellín, Colombia</p>
+      <h1 class="hero-name fade-up delay-1">Thomas<br />Restrepo</h1>
 
-        <h1 class="hero-name fade-up delay-1">
-          Thomas<br />Restrepo
-        </h1>
+      <p class="hero-role fade-up delay-2">Product Engineer · Backend &amp; IA</p>
 
-        <p class="hero-title-label fade-up delay-2">Product Engineer · Backend &amp; IA</p>
+      <p class="hero-pitch fade-up delay-3">
+        Construyo productos desde la necesidad del cliente hasta producción.
+        Primero entiendo el problema: quién compra, qué trabajo necesita
+        resolver y la lógica del negocio. Después priorizo lo que genera
+        impacto y lo lanzo rápido, con desarrollo asistido por IA.
+      </p>
 
-        <p class="hero-pitch fade-up delay-3">
-          Desarrollador backend y de IA. Construyo productos para
-          startups con NodeJS, NestJS, Python y agentes basados en
-          LLMs. Primero entiendo el problema de negocio; después
-          construyo la solución.
-        </p>
-
-        <div class="hero-ctas fade-up delay-4">
-          <a href="mailto:thomasrr29@gmail.com" class="cta-primary">
-            thomasrr29@gmail.com
+      <div class="hero-actions fade-up delay-4">
+        <a class="button" href="mailto:thomasrr29@gmail.com">Escríbeme</a>
+        {enlaces.map((enlace) => (
+          <a class="text-link" href={enlace.href} target="_blank" rel="noopener noreferrer">
+            {enlace.label}<span aria-hidden="true"> ↗</span>
           </a>
-          <a
-            href="https://linkedin.com/in/thomasrpo"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cta-link"
-          >LinkedIn</a>
-          <a
-            href="https://github.com/Thomasrr29"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cta-link"
-          >GitHub</a>
-        </div>
+        ))}
       </div>
-
-      <!-- Right: duotone photo -->
-      <div class="hero-photo fade-up delay-3">
-        <div class="photo-wrap">
-          <img src="/yo.jpeg" alt="Thomas Restrepo" class="photo" />
-          <div class="photo-overlay"></div>
-        </div>
-      </div>
-
     </div>
+
+    <Image
+      src={foto}
+      alt="Thomas Restrepo"
+      class="hero-photo fade-up delay-2"
+      widths={[240, 480]}
+      sizes="240px"
+      loading="eager"
+    />
   </div>
 </section>
 
 <style>
   .hero {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    padding-block: 112px 96px;
   }
 
   .hero-inner {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 5rem;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 64px;
     align-items: end;
   }
 
-  /* ── Left ── */
-  .hero-left {
-    max-width: 600px;
-  }
-
-  /* ── Location ── */
   .hero-location {
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 24px;
   }
 
-  /* ── Name ── */
   .hero-name {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 8vw, 6.5rem);
     font-weight: 400;
-    line-height: 1.0;
+    font-size: clamp(3.25rem, 8vw, 5.5rem);
+    line-height: 0.95;
     letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .hero-role {
+    font-size: 18px;
+    font-weight: 500;
     color: var(--text-primary);
-    margin-bottom: 0.75rem;
+    margin-bottom: 16px;
   }
 
-  /* ── Title label ── */
-  .hero-title-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.75rem;
-  }
-
-  /* ── Pitch ── */
   .hero-pitch {
-    font-size: 1.0625rem;
-    font-weight: 300;
-    line-height: 1.75;
-    color: var(--text-muted);
-    max-width: 48ch;
-    margin-bottom: 2rem;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin-bottom: 32px;
   }
 
-  /* ── CTAs ── */
-  .hero-ctas {
+  .hero-actions {
     display: flex;
-    align-items: center;
-    gap: 1.25rem;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
   }
 
-  .cta-primary {
-    font-family: var(--font-mono);
-    font-size: 11px;
+  .button {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding-inline: 20px;
+    border-radius: var(--radius-md);
+    background: var(--accent-text);
+    color: var(--accent-ink);
+    font-size: 15px;
     font-weight: 500;
-    color: var(--accent-text);
-    background: var(--accent-light);
-    border: 0.5px solid var(--accent);
-    border-radius: var(--radius-sm);
-    padding: 6px 12px;
-    transition: opacity 0.2s;
+    transition: opacity 0.15s ease;
   }
 
-  .cta-primary:hover { opacity: 0.75; }
-
-  .cta-link {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    border-bottom: 0.5px solid currentColor;
-    padding-bottom: 1px;
-    transition: color 0.2s;
+  .button:hover {
+    opacity: 0.88;
   }
 
-  .cta-link:hover { color: var(--text-primary); }
-
-  /* ── Photo ── */
-  .hero-photo {
-    width: 280px;
-    flex-shrink: 0;
+  .text-link {
+    font-size: 15px;
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
   }
 
-  .photo-wrap {
-    position: relative;
-    width: 280px;
-    height: 360px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+  .text-link:hover {
+    color: var(--text-primary);
   }
 
-  .photo {
-    width: 100%;
-    height: 100%;
+  .hero-inner :global(.hero-photo) {
+    width: 240px;
+    aspect-ratio: 1;
     object-fit: cover;
-    object-position: 50% 15%;
-    display: block;
-    filter: grayscale(1) contrast(1.1) brightness(0.95);
-    transform: scale(1.65);
-    transform-origin: center;
+    border-radius: var(--radius-lg);
   }
 
-  /* Duotone overlay: teal on top with multiply */
-  .photo-overlay {
-    position: absolute;
-    inset: 0;
-    background: #1D9E75;
-    mix-blend-mode: multiply;
-    opacity: 0.55;
-    pointer-events: none;
-  }
+  @media (max-width: 720px) {
+    .hero {
+      padding-block: 64px;
+    }
 
-  /* ── Responsive ── */
-  @media (max-width: 860px) {
     .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .hero-photo {
-      width: 200px;
+    .hero-inner :global(.hero-photo) {
+      order: -1;
+      width: 112px;
+      margin-bottom: 32px;
     }
-
-    .photo-wrap {
-      width: 200px;
-      height: 260px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .hero-photo { display: none; }
   }
 </style>

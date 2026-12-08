@@ -1,131 +1,101 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
+
+const canales = [
+  { label: "Email", value: "thomasrr29@gmail.com", href: "mailto:thomasrr29@gmail.com" },
+  { label: "Celular", value: "+57 305 333 3747", href: "tel:+573053333747" },
+  { label: "LinkedIn", value: "linkedin.com/in/thomasrpo", href: "https://linkedin.com/in/thomasrpo" },
+  { label: "GitHub", value: "github.com/Thomasrr29", href: "https://github.com/Thomasrr29" },
+  { label: "Instagram", value: "@thomasrpo_", href: "https://www.instagram.com/thomasrpo_/" },
+];
+
+const externo = (href: string) => href.startsWith("http");
 ---
 
-<section id="contact" class="section">
-  <div class="container">
+<section id="contacto" class="section">
+  <div class="container section-grid">
     <SectionLabel label="Contacto" />
 
-    <div class="contact-inner reveal">
-      <p class="contact-headline">
-        ¿Tienes un problema que resolver?
-      </p>
+    <div class="content reveal">
+      <p class="contact-title">¿Tienes un problema que resolver?</p>
 
-      <div class="contact-links">
-        <a href="mailto:thomasrr29@gmail.com" class="contact-item">
-          <span class="contact-label">Email</span>
-          <span class="contact-value">thomasrr29@gmail.com</span>
-        </a>
-
-        <a href="tel:+573053333747" class="contact-item">
-          <span class="contact-label">Celular</span>
-          <span class="contact-value">+57 305 333 3747</span>
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/thomasrpo/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-item"
-        >
-          <span class="contact-label">LinkedIn</span>
-          <span class="contact-value">linkedin.com/in/thomasrpo</span>
-        </a>
-
-        <a
-          href="https://github.com/Thomasrr29"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-item"
-        >
-          <span class="contact-label">GitHub</span>
-          <span class="contact-value">github.com/Thomasrr29</span>
-        </a>
-      </div>
+      <dl class="channels">
+        {canales.map((c) => (
+          <div class="channel">
+            <dt class="meta">{c.label}</dt>
+            <dd>
+              <a
+                href={c.href}
+                target={externo(c.href) ? "_blank" : undefined}
+                rel={externo(c.href) ? "noopener noreferrer" : undefined}
+              >
+                {c.value}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
-
-    <footer class="site-footer">
-      <span class="footer-copy">
-        Thomas Restrepo · {new Date().getFullYear()}
-      </span>
-      <span class="footer-note">Medellín, Colombia</span>
-    </footer>
   </div>
+
+  <footer class="container footer">
+    <p class="meta">Thomas Restrepo · 2026</p>
+    <p class="meta">Medellín, Colombia</p>
+  </footer>
 </section>
 
 <style>
-  .contact-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    padding-bottom: 4rem;
+  .content {
+    display: grid;
+    gap: 40px;
   }
 
-  .contact-headline {
+  .contact-title {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 4vw, 2.75rem);
-    font-weight: 400;
-    color: var(--text-primary);
-    line-height: 1.15;
-    max-width: 20ch;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    max-width: 14ch;
   }
 
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+  .channels {
+    border-top: var(--border);
   }
 
-  .contact-item {
-    display: flex;
-    justify-content: space-between;
+  .channel {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 4px 24px;
     align-items: baseline;
-    gap: 1rem;
-    padding-block: 0.875rem;
+    padding-block: 16px;
     border-bottom: var(--border);
-    transition: color 0.2s;
-    flex-wrap: wrap;
   }
 
-  .contact-item:first-child {
-    border-top: var(--border);
-  }
-
-  .contact-item:hover .contact-value {
-    color: var(--accent);
-  }
-
-  .contact-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .contact-value {
-    font-size: 0.9375rem;
-    font-weight: 400;
+  .channel a {
+    font-size: 15px;
     color: var(--text-primary);
-    transition: color 0.2s;
+    transition: color 0.15s ease;
   }
 
-  /* ── Footer ── */
-  .site-footer {
+  .channel a:hover {
+    color: var(--accent-text);
+  }
+
+  .footer {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding-top: 2rem;
-    border-top: var(--border);
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 16px;
+    margin-top: 96px;
   }
 
-  .footer-copy,
-  .footer-note {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
+  @media (max-width: 560px) {
+    .channel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer {
+      flex-direction: column;
+      margin-top: 64px;
+    }
   }
 </style>

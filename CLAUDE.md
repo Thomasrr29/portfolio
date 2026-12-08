@@ -1,6 +1,6 @@
 # CLAUDE.md — Portfolio Thomas Restrepo
-# Stack: Astro + TypeScript + CSS
-# Deploy: Vercel → portfolio-gamma-roan-67.vercel.app
+# Stack: Astro + TypeScript + CSS (sin React ni librerías de animación)
+# Deploy: Vercel → www.thomasrestrepo.com (también portfolio-gamma-roan-67.vercel.app)
 
 
 ---
@@ -11,21 +11,21 @@ Portfolio profesional de Thomas Restrepo, Medellín, Colombia.
 Repo: github.com/Thomasrr29/portfolio
 Stack: Astro + TypeScript + CSS vanilla. NO migrar a otro framework.
 
-Fuente de verdad del contenido: este archivo (actualizado nov 2026
-con la información base de las hojas de vida). Si no está aquí, no existe.
+Fuente de verdad del contenido: este archivo (actualizado el 8 dic 2026
+con el CV del 18 nov 2026). Si no está aquí, no existe. Si el CV cambia,
+primero se actualiza este archivo y después los componentes.
 
 ---
 
 ## Posicionamiento
 
 Título en el hero: "Product Engineer · Backend & IA"
-Dos ángulos que el sitio combina:
-· Backend: más de un año construyendo productos en startups con
-  NodeJS, NestJS, TypeScript, PostgreSQL y Redis.
-· IA: formación en machine learning y redes neuronales; sistemas de
-  agentes basados en LLMs con supervisión humana. Python (FastAPI) y TypeScript.
-Voz: "Aprendo por necesidad: primero entiendo el problema de negocio
-y después construyo la solución."
+Mensaje central (del resumen del CV): construye desde la necesidad del
+cliente hasta el producto en producción. Primero entiende el problema
+(psicología de quien compra, jobs to be done, lógica del negocio), después
+prioriza lo que genera impacto y lo lanza rápido como MLP, con desarrollo
+asistido por IA. Base técnica en backend, sistemas en tiempo real,
+automatización y agentes de IA.
 
 NUNCA usar: Full Stack Developer.
 
@@ -33,149 +33,139 @@ NUNCA usar: Full Stack Developer.
 
 ## Experiencia — en este orden
 
-### 1. ShareFlow — Cofundador y Líder Técnico
-Oct 2025 – Actualidad · Medellín
-Plataforma de publicidad DOOH programática que conecta pantallas con anunciantes.
-· Marketplace de pantallas digitales (anunciantes encuentran y compran espacios)
-· App móvil de venta de espacios publicitarios
-· DSP: PostgreSQL (datos y configuración) + Redis (decisiones en tiempo real),
-  estándares OpenRTB 2.6 y VAST
-· Verificación de contenido con IA: analiza cada elemento de la pieza, calcula
-  probabilidades por categoría y decide si es adecuada para la pantalla
-· Sistema de recomendación de pantallas para campañas
-· Negociaciones con empresas DOOH en Colombia, Chile y Uruguay
-· Concurso Calle Viva de Ruta N: propuesta de ciudad inteligente con pantallas conectadas
+### 1. ShareFlow — Líder Técnico
+Oct 2025 – Nov 2026 · Medellín
+Plataforma DOOH programática que conecta pantallas digitales con anunciantes.
+· Entrevistó a más de 10 dueños de pantallas y redefinió el producto: de
+  software de publicidad a infraestructura de pantallas propia, con venta
+  programática y lugares de entretenimiento como frentes clave
+· DSP con subastas en tiempo real sobre OpenRTB + reproductor de pantallas
+  en Rust (Redis para decisiones en caliente, PostgreSQL como plano de
+  control); respondió por la estabilidad de la plataforma en producción
+· Lanzó el marketplace de pantallas y la app de venta; entregó verificación
+  de contenido con IA y recomendación de pantallas
 NO inventar métricas de facturación o usuarios.
 
-### 2. Freelance — Desarrollador Freelance · 2026 – Actualidad
-· El Zar de la Noche: sitio web para el grupo de discotecas en Bello (Soho,
-  Salvaje y 220 Voltios) + propuesta de integración de reservas, captura de
-  datos y pantallas publicitarias
-· Plataforma de cursos en línea: compra de cursos y visualización de clases
-· Integración blockchain: backend conectado a tokenización de activos reales (RWA)
+### 2. Funeraria San Gabriel — Desarrollador de Software · Jun 2025 – Jun 2026
+· Recordatorios de pago automatizados a partir del proceso de cartera
+  mapeado; los usaba un equipo de 6 personas
+· Mensajería masiva (hasta 1.000 mensajes) con colas, caché e idempotencia
+  para proteger la base heredada en Firebird y al proveedor (Callbell)
+· Pagos de membresías en línea con Wompi y automatización de cotizaciones
+  (cientos de pagos de cuotas mensuales); arrancó un CRM para el equipo
+  de servicios (NestJS, Prisma, PostgreSQL)
 
-### 3. Funeraria San Gabriel — Desarrollador de Software · Jun 2025 – Jun 2026
-· Pagos en línea con Wompi, arquitectura para alta demanda de transacciones
-· CRM interno (NestJS, Prisma, PostgreSQL)
-· Mensajería masiva con Callbell (API de WhatsApp Business)
-· Transformación digital: mapeo de procesos por área para automatización
+### 3. El Zar de la Noche — Desarrollador freelance · Oct – Nov 2026 · Bello
+· Sitios web para el ecosistema de discotecas (Soho, Salvaje y 220 Voltios)
+  + propuesta de reservas, captura de datos y pantallas publicitarias
 
-Kodland ya no se muestra en el portfolio.
+La plataforma de cursos y la integración blockchain salieron del CV en
+nov 2026; no se muestran. Kodland tampoco.
 
 ---
 
-## Proyectos con enlace (ProfessionalProjects.astro)
-· Sistema de pagos — pagos.funerariasangabriel.com
-· Cotizador funerario — membership-production-b533.up.railway.app/cotizacion
-· Shareflow Ads — ads.shareflow.me
-· Soluciones DOOH (administración y comercialización de espacios) — shareflow.me
+## En producción (Projects.astro, con captura en src/assets/projects)
+· Sistema de pagos (Funeraria San Gabriel) — pagos.funerariasangabriel.com
+· Cotizador funerario (Funeraria San Gabriel) — membership-production-b533.up.railway.app/cotizacion
+· ShareFlow Ads — ads.shareflow.me
+· Soluciones DOOH (ShareFlow) — shareflow.me
 · El Zar de la Noche — zar-de-la-noche.vercel.app
 · Siendo Tres (centro integral de psicología, Envigado) — siendo-tres.vercel.app
+Prototipos (solo texto): Belts Party, Essential Inventory (Odoo).
 
 ---
 
-## Proyectos de IA propios
-· Sistema multiagente para creación de sitios web: agentes de investigación de
-  marca, branding, UX/UI, textos y desarrollo, con aprobación humana en cada
-  etapa. Claude Code, skills, archivos de agentes, Astro, Next.js.
-· Sistema de agentes para edición de video: corta clips y agrega textos,
-  animaciones y subtítulos. Claude Code, skills, archivos de agentes.
-· Decabot (hackathon, ago 2026): prototipo de compra agéntica para Decathlon,
-  agente conversacional que recomienda productos y se conecta vía MCP.
+## Proyectos propios (OwnProjects.astro)
+· Lupi (en curso, Medellín): ecosistema de puntos compartido entre negocios
+  familiares (tenis, morrales y café); bot de WhatsApp con memoria de
+  conversación sobre el Claude SDK y una base de datos vectorial
+· Constructor de sitios multiagente (en curso): marca, storytelling, UX/UI,
+  textos, animaciones y construcción, con base en psicología del consumidor
+  y aprobación humana en cada etapa
+· Agentes de edición de video (en curso): cortan clips y agregan textos,
+  animaciones y subtítulos
+· Decabot (hackathon, ago 2026): compra agéntica para Decathlon, agente
+  conversacional que recomienda productos y se conecta vía MCP
+· Goinn (Medellín): app social para descubrir eventos; enseñó a mantener
+  el alcance de un MVP en lo que más importa
 
 ---
 
-## Stack (categorías mostradas en Stack.astro)
-· Inteligencia artificial: machine learning, redes neuronales, IA generativa,
-  LLMs, agentes de IA, sistemas multiagente, MCP
-· Herramientas de IA: Claude Code, Claude API, n8n, Langflow
-· Backend: NodeJS, NestJS, TypeScript, Python, FastAPI, APIs REST
-· Frontend: Next.js, Astro
-· Bases de datos: PostgreSQL, MongoDB, DynamoDB, Redis, Prisma
-· Integraciones: Wompi, Callbell, Google APIs, OpenRTB 2.6, VAST
-· Nube (AWS): EC2, ECS, Lambda, S3, RDS, VPC, Route 53, IAM, CloudWatch
-· Herramientas: Git, GitHub, Railway
+## Habilidades (Stack.astro, mismas categorías del CV)
+· Producto: descubrimiento con clientes, jobs to be done, priorización,
+  definición de MLP, KPIs de producto, integración a procesos del negocio
+· Desarrollo con IA: Claude Code con spec y plan primero, Claude SDK,
+  agentes con tool use y manejo de contexto, MCP, n8n, Langflow
+· Backend: NestJS (guards, interceptors, pipes, decoradores), TypeScript,
+  Python (FastAPI), Rust, PostgreSQL, Prisma, MongoDB, Redis, colas,
+  idempotencia, sistemas en tiempo real
+· Nube y DevOps: AWS (EC2, ECS, Lambda, S3, RDS, DynamoDB, EventBridge, SNS,
+  IAM, CloudWatch), Docker, CI/CD, Railway
+· Frontend: Next.js, React
+· Negocio: ventas a clientes, alianzas, Meta y TikTok Ads
 
 ---
 
-## Educación y logros
-· Administración Tecnológica — ITM. En curso, 3.er semestre.
-· Bootcamp intensivo de desarrollo de software — Riwi. 2023 – 2024 (1 año).
-· Fundamentos de Inteligencia Artificial — Talento Tech. 2024.
+## Formación
+· Administración Tecnológica — ITM. Jul 2025 – actualidad, grado esperado dic 2029.
+· Bootcamp de desarrollo de software — Riwi. Oct 2023 – 2024.
+Cursos:
+· Cloud Computing — estudIA. Ago – dic 2026.
+· Inteligencia Artificial — Talento Tech. Feb – jul 2025.
+Logros:
 · Concurso Nacional Totto (2026): propuesta de innovación en equipo de tres.
+· Calle Viva · Ruta N: propuesta de ciudad inteligente con pantallas conectadas (ShareFlow).
 
 ## Idiomas
 · Español: nativo
-· Inglés: B1 general EF SET (oct 2026). Hablar B2, leer B2, escuchar B1, escribir A2.
+· Inglés: conversacional
 
 ---
 
 ## Contacto
 Medellín, Colombia · thomasrr29@gmail.com · +57 305 333 3747
 LinkedIn: linkedin.com/in/thomasrpo · GitHub: github.com/Thomasrr29
+Instagram: instagram.com/thomasrpo_
 
 ---
 
-## Diseño — instrucciones exactas para Astro + CSS
+## Diseño
 
-Tipografía (importar desde Google Fonts):
-- Display / nombres: DM Serif Display
-- Body / UI: Outfit (weights: 300, 400, 500)
-- Tags / labels / monospace: DM Mono (weights: 400, 500)
+Tipografía (Google Fonts, cargadas en Layout.astro):
+- DM Serif Display: solo el nombre del hero y la frase de contacto
+- Outfit 400/500: todo el texto
+- DM Mono 400/500: rótulos, fechas, metadatos y tags
 
-Variables CSS (definir en :root en un archivo global.css):
---accent: #1D9E75;
---accent-light: #E1F5EE;
---accent-dark: #085041;
---text-primary: inherit del sistema
---text-muted: color secundario del sistema
---border: 0.5px solid rgba(0,0,0,0.12)
---radius-md: 8px;
---radius-lg: 12px;
+Tokens en src/styles/global.css (claro por defecto, oscuro con
+prefers-color-scheme). Tres niveles de texto (primary, secondary, muted).
+El acento (#1D9E75; #0B6B4F como texto en claro) va SOLO en el botón
+"Escríbeme" y en los rótulos de sección.
 
-Estilo general:
-· Editorial minimal. Sin gradientes. Sin glassmorphism. Sin sombras.
-· Sin Inter, Roboto, Space Grotesk — son genéricos y diluyen la identidad.
-· Layouts con asimetría intencional en el hero (nombre grande izquierda,
-  contacto derecha). Grid limpio para proyectos y stack.
-· Separadores de sección: línea 0.5px + label DM Mono uppercase 11px
-  con color acento. Misma altura visual en todas las secciones.
-· Tags de stack: DM Mono 10-11px · padding 4px 8px · fondo neutro
-  claro · border 0.5px · border-radius 4px.
-· Animaciones: SOLO fade-in + translateY(8px) → 0 en entrada,
-  con stagger entre elementos. Nada más. Sin hover effects en exceso.
-· Dark mode: soportar via prefers-color-scheme. Fondo oscuro neutro
-  (no negro puro), acento #1D9E75 funciona en ambos modos.
+Distribución:
+· Cada sección es una cuadrícula de dos columnas: rótulo a la izquierda
+  (DM Mono 11px, raya 24px, fijo al hacer scroll), contenido a la derecha.
+  En pantallas de menos de 860px se apila.
+· Secciones separadas por una línea 0.5px y el mismo espacio vertical.
+· Experiencia: empresa, rol, fechas a la derecha, máximo 3 viñetas, tags.
+· En producción: capturas reales en dos columnas; prototipos como lista.
+· Proyectos propios: tarjetas con borde 0.5px; Lupi ocupa el ancho completo.
 
-Estructura de archivos Astro a crear:
-src/
-  components/
-    Hero.astro
-    Experience.astro
-    ExperienceItem.astro
-    Stack.astro
-    Projects.astro
-    ProjectCard.astro
-    Education.astro
-    Contact.astro
-    SectionLabel.astro   ← componente reutilizable para labels de sección
-  layouts/
-    Layout.astro         ← ya existe, modificar head con fonts + meta
-  pages/
-    index.astro          ← importar todos los componentes en orden
-  styles/
-    global.css           ← variables CSS, reset, tipografía base
+Estilo:
+· Editorial minimal. Sin gradientes, glassmorphism, sombras ni palabras
+  gigantes de fondo. Una sola apariencia en toda la página.
+· Foto: la del CV, en color natural, sin filtros.
+· Animaciones: SOLO fade-in + translateY(8px) → 0 al entrar, y se
+  desactivan con prefers-reduced-motion. Sin JavaScript, todo se ve.
+· Imágenes con <Image> de astro:assets (salen en webp y al tamaño justo).
 
 Orden de secciones en index.astro:
 1. Hero
-2. Experience
-3. AIProjects
-4. Stack
-5. Projects
-6. Education (incluye logros e idiomas)
+2. Experience (Experiencia)
+3. Projects (En producción)
+4. OwnProjects (Proyectos propios)
+5. Stack (Habilidades)
+6. Education (Formación, cursos, logros e idiomas)
 7. Contact
-
----
 
 ---
 

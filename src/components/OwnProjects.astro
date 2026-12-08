@@ -1,0 +1,99 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+
+const proyectos = [
+  {
+    name: "Lupi",
+    meta: "En curso · Medellín",
+    description:
+      "Ecosistema de puntos compartido entre negocios familiares (tenis, morrales y café): los puntos que ganas en una tienda los redimes en otra. Elegimos un bot de WhatsApp en lugar de una app para consultar puntos, niveles y premios; el bot recuerda la conversación y corre sobre el Claude SDK con una base de datos vectorial.",
+    tags: ["Claude SDK", "WhatsApp", "Base vectorial"],
+    featured: true,
+  },
+  {
+    name: "Constructor de sitios multiagente",
+    meta: "En curso",
+    description:
+      "Orquesta la creación de un sitio web de punta a punta (marca, storytelling, UX/UI, textos, animaciones y construcción) con base en psicología del consumidor y aprobación humana en cada etapa.",
+    tags: ["Claude Code", "Agentes", "Astro", "Next.js"],
+  },
+  {
+    name: "Agentes de edición de video",
+    meta: "En curso",
+    description:
+      "Flujo de agentes que automatiza la edición de piezas de contenido: corta clips y agrega textos, animaciones y subtítulos.",
+    tags: ["Claude Code", "Agentes"],
+  },
+  {
+    name: "Decabot",
+    meta: "Hackathon · Ago 2026",
+    description:
+      "Prototipo de compra agéntica para Decathlon: un agente conversacional que recomienda productos y se conecta a sistemas externos por MCP.",
+    tags: ["Agentes", "MCP"],
+  },
+  {
+    name: "Goinn",
+    meta: "Medellín",
+    description:
+      "App social para descubrir eventos en Medellín. Nos enseñó a mantener el alcance de un MVP enfocado en lo que más importa.",
+  },
+];
+---
+
+<section id="proyectos" class="section">
+  <div class="container section-grid">
+    <SectionLabel label="Proyectos propios" />
+
+    <ul class="cards">
+      {proyectos.map((p) => (
+        <li class:list={["card", "reveal", { featured: p.featured }]}>
+          <p class="meta">{p.meta}</p>
+          <h3 class="item-title">{p.name}</h3>
+          <p class="body">{p.description}</p>
+          {p.tags && (
+            <ul class="tags" aria-label="Tecnologías">
+              {p.tags.map((t) => <li class="tag">{t}</li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border: var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .card.featured {
+    grid-column: 1 / -1;
+    background: var(--surface);
+  }
+
+  .card .tags {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+      padding: 20px;
+    }
+  }
+</style>

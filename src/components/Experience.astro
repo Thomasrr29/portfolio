@@ -1,254 +1,117 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
 
-const experiences = [
+const roles = [
   {
     company: "ShareFlow",
-    role: "Cofundador · Líder Técnico",
-    date: "Oct 2025 – Actualidad",
+    role: "Líder Técnico",
+    place: "Medellín",
+    period: "Oct 2025 – Nov 2026",
     summary:
-      "Plataforma de publicidad DOOH (Digital Out-of-Home) programática que conecta pantallas digitales con anunciantes.",
+      "Plataforma DOOH programática que conecta pantallas digitales con anunciantes.",
     bullets: [
-      { title: "Marketplace de pantallas", text: "plataforma donde los anunciantes encuentran y compran espacios publicitarios en pantallas digitales." },
-      { title: "App móvil", text: "aplicación para la venta de espacios publicitarios en pantallas." },
-      { title: "DSP de compra programática", text: "PostgreSQL para datos y configuración, Redis para decisiones en tiempo real, e implementación de los estándares OpenRTB 2.6 y VAST para conectar pantallas con anunciantes." },
-      { title: "Verificación de contenido con IA", text: "analiza todos los elementos de cada pieza publicitaria, calcula probabilidades por categoría de contenido y determina si es adecuada para la pantalla donde se va a mostrar." },
-      { title: "Recomendación de pantallas", text: "sistema que recomienda pantallas para las campañas publicitarias dentro de la plataforma." },
-      { title: "Negocio y alianzas", text: "negociaciones con empresas de pantallas DOOH en Colombia, Chile y Uruguay. Participación en el concurso Calle Viva de Ruta N con una propuesta de ciudad inteligente basada en pantallas conectadas." },
+      "Entrevisté a más de 10 dueños de pantallas y redefiní el producto: de software de publicidad a infraestructura de pantallas propia, con la venta programática y los lugares de entretenimiento como frentes clave.",
+      "Construí un DSP con subastas en tiempo real sobre OpenRTB y un reproductor de pantallas en Rust (Redis para las decisiones en caliente, PostgreSQL como plano de control), y respondí por la estabilidad de la plataforma en producción.",
+      "Lancé el marketplace de pantallas y la app de venta, y entregué los sistemas de verificación de contenido con IA y de recomendación de pantallas.",
     ],
-    tags: ["PostgreSQL", "Redis", "OpenRTB 2.6", "VAST", "IA"],
-  },
-  {
-    company: "Freelance",
-    role: "Desarrollador Freelance",
-    date: "2026 – Actualidad",
-    bullets: [
-      { title: "El Zar de la Noche", text: "sitio web para el grupo de discotecas en Bello (Soho, Salvaje y 220 Voltios), y presentación de un proyecto de integración de reservas, captura de datos y pantallas publicitarias en sus establecimientos." },
-      { title: "Plataforma de cursos en línea", text: "compra de cursos y visualización de clases." },
-      { title: "Integración blockchain", text: "backend conectado a un sistema de tokenización de activos del mundo real (RWA)." },
-    ],
-    tags: [],
+    tags: ["OpenRTB", "Rust", "Redis", "PostgreSQL", "IA"],
   },
   {
     company: "Funeraria San Gabriel",
     role: "Desarrollador de Software",
-    date: "Jun 2025 – Jun 2026",
+    place: "Medellín",
+    period: "Jun 2025 – Jun 2026",
     bullets: [
-      { title: "Pagos en línea con Wompi", text: "integración de la pasarela con una arquitectura diseñada para sostener alta demanda de transacciones." },
-      { title: "CRM interno", text: "centraliza la gestión de clientes. Construido con NestJS, Prisma y PostgreSQL." },
-      { title: "Mensajería masiva", text: "sistema integrado con Callbell (API de WhatsApp Business)." },
-      { title: "Transformación digital", text: "mapeo de los procesos de cada área para identificar oportunidades de automatización." },
+      "Automaticé los recordatorios de pago a partir del proceso de cartera que mapeé; los usaba un equipo de 6 personas para mantener al día los pagos de los afiliados.",
+      "Diseñé un flujo de mensajería masiva (hasta 1.000 mensajes) con colas, caché e idempotencia para proteger la base de datos heredada en Firebird y al proveedor de WhatsApp.",
+      "Lancé los pagos de membresías en línea con Wompi y la automatización de cotizaciones, con cientos de pagos de cuotas mensuales, y arranqué un CRM para el equipo de servicios.",
     ],
-    tags: ["NestJS", "Prisma", "PostgreSQL", "Wompi", "Callbell"],
+    tags: ["NestJS", "Prisma", "PostgreSQL", "Wompi", "Callbell", "Colas"],
+  },
+  {
+    company: "El Zar de la Noche",
+    role: "Desarrollador freelance",
+    place: "Bello",
+    period: "Oct – Nov 2026",
+    summary:
+      "Sitios web para el ecosistema de discotecas del grupo (Soho, Salvaje y 220 Voltios) y una propuesta para integrar reservas, captura de datos y pantallas publicitarias en sus establecimientos.",
   },
 ];
 ---
 
-<section id="experience" class="section exp-section">
-  <div class="container">
+<section id="experiencia" class="section">
+  <div class="container section-grid">
+    <SectionLabel label="Experiencia" />
 
-    <div class="exp-head">
-      <SectionLabel label="Experiencia" />
-      <span class="exp-count">3 roles · 2025–actualidad</span>
-    </div>
-
-    <div class="exp-list">
-      {experiences.map((exp) => (
-        <div class="exp-row">
-          <div class="exp-row-header">
-            <div class="exp-row-left">
-              <h3 class="exp-company">{exp.company}</h3>
-              <span class="exp-role">{exp.role}</span>
+    <ol class="roles">
+      {roles.map((r) => (
+        <li class="role reveal">
+          <div class="role-head">
+            <div>
+              <h3 class="item-title">{r.company}</h3>
+              <p class="role-name">{r.role} · {r.place}</p>
             </div>
-            <span class="exp-date">{exp.date}</span>
+            <p class="meta role-period">{r.period}</p>
           </div>
-          <div class="exp-details">
-            {exp.summary && <p class="exp-summary">{exp.summary}</p>}
-            <ul class="exp-bullets">
-              {exp.bullets.map((b) => (
-                <li><strong>{b.title}</strong> — {b.text}</li>
-              ))}
+
+          {r.summary && <p class="body">{r.summary}</p>}
+
+          {r.bullets && (
+            <ul class="bullets">
+              {r.bullets.map((b) => <li>{b}</li>)}
             </ul>
-            {exp.tags.length > 0 && (
-              <div class="exp-tags">
-                {exp.tags.map((t) => <span class="tag">{t}</span>)}
-              </div>
-            )}
-          </div>
-        </div>
+          )}
+
+          {r.tags && (
+            <ul class="tags" aria-label="Tecnologías">
+              {r.tags.map((t) => <li class="tag">{t}</li>)}
+            </ul>
+          )}
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
 
 <style>
-  .exp-section {
-    position: relative;
-    overflow: hidden;
+  .roles {
+    display: grid;
+    gap: 56px;
   }
 
-  .exp-section::before {
-    content: "EXPERIENCE";
-    position: absolute;
-    top: 3rem;
-    right: -1rem;
-    font-family: var(--font-display);
-    font-size: clamp(5rem, 14vw, 11rem);
-    font-weight: 400;
-    color: var(--text-primary);
-    opacity: 0.032;
-    pointer-events: none;
-    user-select: none;
-    white-space: nowrap;
-    line-height: 1;
-    letter-spacing: -0.03em;
+  .role {
+    display: grid;
+    gap: 16px;
   }
 
-  .exp-head {
+  .role-head {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0;
+    align-items: baseline;
+    gap: 8px 24px;
   }
 
-  .exp-count {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
+  .role-name {
+    font-size: 15px;
     color: var(--text-muted);
+    margin-top: 2px;
   }
 
-  .exp-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* ── Row ── */
-  .exp-row {
-    border-bottom: var(--border);
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .exp-row.visible { opacity: 1; transform: translateY(0); }
-  .exp-row:nth-child(1) { transition-delay: 0.05s; }
-  .exp-row:nth-child(2) { transition-delay: 0.15s; }
-  .exp-row:nth-child(3) { transition-delay: 0.25s; }
-
-  .exp-row-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    padding-block: 1.875rem;
-    flex-wrap: wrap;
-  }
-
-  .exp-row-left {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .exp-company {
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.8vw, 1.875rem);
-    font-weight: 400;
-    color: var(--text-primary);
-    line-height: 1.1;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-
-  .exp-role {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.07em;
-    color: var(--accent);
-    text-transform: uppercase;
-  }
-
-  .exp-date {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
+  .role-period {
     white-space: nowrap;
-    padding-top: 0.4rem;
-    letter-spacing: 0.04em;
   }
 
-
-  /* ── Details ── */
-  .exp-details {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-    padding-bottom: 1.875rem;
-  }
-
-  .exp-summary {
-    font-size: 0.9375rem;
-    font-weight: 400;
-    color: var(--text-primary);
-    line-height: 1.6;
-    max-width: 72ch;
-  }
-
-  .exp-bullets {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .exp-bullets li {
-    font-size: 0.9375rem;
-    font-weight: 300;
-    color: var(--text-muted);
-    line-height: 1.6;
-    padding-left: 1.1rem;
-    position: relative;
-    max-width: 72ch;
-  }
-
-  .exp-bullets li strong {
-    font-weight: 500;
-    color: var(--text-primary);
-  }
-
-  .exp-bullets li::before {
-    content: "·";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .exp-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+  .tags {
+    margin-top: 4px;
   }
 
   @media (max-width: 640px) {
-    .exp-row-header { flex-direction: column; gap: 0.4rem; }
-    .exp-date { padding-top: 0; }
+    .role-head {
+      flex-direction: column;
+    }
+
+    .role-period {
+      order: -1;
+    }
   }
 </style>
-
-<script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    },
-    { threshold: 0.08 }
-  );
-  document.querySelectorAll(".exp-row").forEach((el) => observer.observe(el));
-</script>
